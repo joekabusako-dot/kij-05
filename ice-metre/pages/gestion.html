@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="ICE-METRE : plateforme de gestion des projets, métrés et devis de construction.">
+    <meta name="author" content="IVITI Construction & Engineering">
+
+    <title>ICE-METRE | Tableau de bord</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/main.js" defer></script>
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- MENU LATÉRAL -->
+        <aside class="sidebar">
+
+            <div class="sidebar-header">
+                <h2>ICE-METRE</h2>
+                <p>IVITI Construction & Engineering</p>
+            </div>
+
+            <nav class="sidebar-nav">
+                <ul>
+                    <li>
+                        <a href="index.html" class="nav-link active">
+                            Vue générale
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="pages/gestion.html" class="nav-link">
+                            Gestion des projets
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="pages/modules.html" class="nav-link">
+                            Modules de métré
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="pages/suivi.html" class="nav-link">
+                            Suivi des métrés
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="pages/devis.html" class="nav-link">
+                            Devis quantitatifs et estimatifs
+                        </a>
+                    </li>
+
+                    <li>
+                        <a href="pages/parametres.html" class="nav-link">
+                            Paramètres
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                <p>ICE-METRE</p>
+                <p>Version 1.0</p>
+            </div>
+
+        </aside>
+
+
+        <!-- CONTENU PRINCIPAL -->
+        <main class="main-content">
+
+            <!-- EN-TÊTE -->
+            <header class="topbar">
+
+                <div>
+                    <h1>Vue générale</h1>
+                    <p>Tableau de bord de gestion des métrés</p>
+                </div>
+
+                <div class="user-profile">
+                    <span>ICE</span>
+                </div>
+
+            </header>
+
+
+            <!-- CONTENU DU DASHBOARD -->
+            <div class="dashboard-content">
+
+                <!-- BIENVENUE -->
+                <section class="welcome-section">
+
+                    <div>
+                        <h2>Bienvenue sur ICE-METRE</h2>
+
+                        <p>
+                            Gérez vos projets de construction,
+                            effectuez vos métrés et préparez
+                            vos devis quantitatifs et estimatifs.
+                        </p>
+                    </div>
+
+                    <a href="pages/gestion.html" class="primary-button">
+                        Nouveau projet
+                    </a>
+
+                </section>
+
+
+                <!-- STATISTIQUES -->
+                <section class="statistics-section">
+
+                    <h2>Vue d'ensemble</h2>
+
+                    <div class="statistics-grid">
+
+                        <article class="stat-card">
+                            <h3>Projets</h3>
+                            <p id="total-projects">0</p>
+                            <span>Nombre total de projets</span>
+                        </article>
+
+                        <article class="stat-card">
+                            <h3>Métrés</h3>
+                            <p id="total-metrages">0</p>
+                            <span>Métrés réalisés</span>
+                        </article>
+
+                        <article class="stat-card">
+                            <h3>Devis</h3>
+                            <p id="total-devis">0</p>
+                            <span>Devis établis</span>
+                        </article>
+
+                        <article class="stat-card">
+                            <h3>Projets en cours</h3>
+                            <p id="active-projects">0</p>
+                            <span>Projets actifs</span>
+                        </article>
+
+                    </div>
+
+                </section>
+
+
+                <!-- PROJETS RÉCENTS -->
+                <section class="recent-projects-section">
+
+                    <div class="section-header">
+
+                        <div>
+                            <h2>Projets récents</h2>
+                            <p>Consultez vos derniers projets.</p>
+                        </div>
+
+                        <a href="pages/gestion.html">
+                            Voir tous les projets
+                        </a>
+
+                    </div>
+
+                    <div id="recent-projects" class="projects-container">
+
+                        <p>
+                            Aucun projet enregistré pour le moment.
+                        </p>
+
+                    </div>
+
+                </section>
+
+
+                <!-- ACCÈS RAPIDE -->
+                <section class="quick-access-section">
+
+                    <h2>Accès rapide</h2>
+
+                    <div class="quick-access-grid">
+
+                        <a href="pages/gestion.html" class="quick-access-card">
+                            <h3>Gestion des projets</h3>
+                            <p>Créer et organiser vos projets.</p>
+                        </a>
+
+                        <a href="pages/modules.html" class="quick-access-card">
+                            <h3>Modules de métré</h3>
+                            <p>Accéder aux outils de calcul des quantités.</p>
+                        </a>
+
+                        <a href="pages/suivi-metrage.html" class="quick-access-card">
+                            <h3>Suivi des métrés</h3>
+                            <p>Suivre l'évolution des travaux mesurés.</p>
+                        </a>
+
+                        <a href="pages/devis.html" class="quick-access-card">
+                            <h3>Devis quantitatifs et estimatifs</h3>
+                            <p>Établir les estimations financières.</p>
+                        </a>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+
+            <!-- PIED DE PAGE -->
+            <footer class="main-footer">
+
+                <p>
+                    &copy; <span id="current-year">2026</span>
+                    IVITI Construction & Engineering.
+                    Tous droits réservés.
+                </p>
+
+                <p>ICE-METRE — Gestion professionnelle des métrés.</p>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>
