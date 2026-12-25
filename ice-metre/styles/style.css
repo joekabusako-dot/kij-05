@@ -392,3 +392,56 @@ ul {
         transition: none !important
     }
 }
+
+
+
+.panel {
+    background: var(--carte);
+    border: 1px solid var(--ligne);
+    border-radius: 6px;
+    padding: 24px
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    align-items: end
+}
+
+.form-grid label {
+    display: grid;
+    gap: 4px;
+    font-size: .85rem;
+    font-weight: 600
+}
+
+.form-grid input,
+.form-grid select {
+    font: inherit;
+    padding: 10px;
+    border: 1px solid var(--ligne);
+    border-radius: 4px;
+    width: 100%
+}
+
+button.primary-button {
+    border: 0;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer
+}
+
+.big {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--plan)
+}
+
+.delete {
+    border: 0;
+    background: none;
+    color: #a4262c;
+    cursor: pointer;
+    font: inherit
+}

@@ -1,94 +1,53 @@
-// ICE-METRE : tableau de bord
-// Données lues dans localStorage sous les clés :
-//   iceMetre_projets, iceMetre_metrages, iceMetre_devis (tableaux JSON)
-// Un projet : { nom, client, statut: "En cours" | "Terminé" | ..., date: "2026-12-25" }
+const lire = (cle, defaut) => JSON.parse(localStorage.getItem(cle)) || defaut;
+const fmt = (n) => Number(n).toLocaleString("fr-FR", { maximumFractionDigits: 2 });
+const zone = document.getElementById("suivi");
 
-document.addEventListener("DOMContentLoaded", () => {
-    const lire = (cle) => {
-        try {
-            const donnees = JSON.parse(localStorage.getItem(cle));
-            return Array.isArray(donnees) ? donnees : [];
-        } catch {
-            return [];
-        }
-    };
+function afficher() {
+    const execute = lire("iceMetre_execute", {});
+    const prevus = {};
 
-    const ecrire = (id, valeur) => {
-        const el = document.getElementById(id);
-        if (el) el.textContent = valeur;
-    };
+    // Regroupe les lignes d'un même ouvrage, déductions comprises
+    lire("iceMetre_metrages", []).filter((l) => l.lot).forEach((l) => {
+        const cle = [l.lot, l.ouvrage, l.unite].join(" | ");
+        prevus[cle] = prevus[cle] || { ...l, total: 0 };
+        prevus[cle].total += l.quantite;
+    });
 
-    function afficherProjetsRecents(projets) {
-        const zone = document.getElementById("recent-projects");
-        if (!zone || projets.length === 0) return;
-
-        const table = document.createElement("table");
-        table.className = "projects-table";
-        const entete = table.createTHead().insertRow();
-        ["Projet", "Client", "Statut", "Date"].forEach((titre) => {
-            const th = document.createElement("th");
-            th.textContent = titre;
-            entete.appendChild(th);
-        });
-
-        const corps = table.createTBody();
-        [...projets]
-            .sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")))
-            .slice(0, 5)
-            .forEach((p) => {
-                const ligne = corps.insertRow();
-                ligne.insertCell().textContent = p.nom || "Sans nom";
-                ligne.insertCell().textContent = p.client || "Non renseigné";
-                const badge = document.createElement("span");
-                badge.className = "badge";
-                badge.textContent = p.statut || "En cours";
-                ligne.insertCell().appendChild(badge);
-                const date = new Date(p.date);
-                ligne.insertCell().textContent = isNaN(date) ? "" : date.toLocaleDateString("fr-FR");
-            });
-
-        zone.replaceChildren(table);
+    const cles = Object.keys(prevus).sort();
+    if (!cles.length) {
+        zone.textContent = "Ajoutez d’abord des lignes dans les modules de métré.";
+        return;
     }
 
-    function actualiser() {
-        const projets = lire("iceMetre_projets");
-        ecrire("total-projects", projets.length);
-        ecrire("total-metrages", lire("iceMetre_metrages").length);
-        ecrire("total-devis", lire("iceMetre_devis").length);
-        ecrire("active-projects", projets.filter((p) => (p.statut || "En cours") === "En cours").length);
-        afficherProjetsRecents(projets);
-    }
+    const table = document.createElement("table");
+    table.className = "projects-table";
+    const ajouter = (valeurs) => {
+        const tr = table.insertRow();
+        valeurs.forEach((v) => tr.insertCell().append(v));
+        return tr;
+    };
+    ajouter(["Module", "Ouvrage", "Unité", "Prévu", "Exécuté", "Reste", "Avancement"]);
 
-    // Menu mobile (le bouton est créé ici, sans modifier le HTML)
-    const menu = document.querySelector(".sidebar");
-    const barre = document.querySelector(".topbar");
-    if (menu && barre) {
-        const bouton = document.createElement("button");
-        bouton.type = "button";
-        bouton.className = "menu-toggle";
-        bouton.textContent = "Menu";
-        bouton.setAttribute("aria-expanded", "false");
-        barre.prepend(bouton);
-
-        const basculer = (ouvert) => {
-            menu.classList.toggle("open", ouvert);
-            bouton.setAttribute("aria-expanded", String(ouvert));
+    cles.forEach((cle) => {
+        const p = prevus[cle];
+        const fait = execute[cle] || 0;
+        const saisie = document.createElement("input");
+        saisie.type = "number";
+        saisie.min = "0";
+        saisie.step = "any";
+        saisie.value = fait;
+        saisie.style.width = "90px";
+        saisie.setAttribute("aria-label", "Quantité exécutée : " + p.ouvrage);
+        saisie.onchange = () => {
+            execute[cle] = Number(saisie.value);
+            localStorage.setItem("iceMetre_execute", JSON.stringify(execute));
+            afficher();
         };
+        const taux = p.total > 0 ? fmt(fait / p.total * 100) + " %" : "n/a";
+        ajouter([p.lot, p.ouvrage, p.unite, fmt(p.total), saisie, fmt(p.total - fait), taux]);
+    });
 
-        bouton.addEventListener("click", (e) => {
-            e.stopPropagation();
-            basculer(!menu.classList.contains("open"));
-        });
-        document.addEventListener("click", (e) => {
-            if (!menu.contains(e.target)) basculer(false);
-        });
-        document.addEventListener("keydown", (e) => {
-            if (e.key === "Escape") basculer(false);
-        });
-    }
+    zone.replaceChildren(table);
+}
 
-    ecrire("current-year", new Date().getFullYear());
-    actualiser();
-    // Mise à jour si les données changent dans un autre onglet
-    window.addEventListener("storage", actualiser);
-});
+afficher();
