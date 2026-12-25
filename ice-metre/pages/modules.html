@@ -28,7 +28,6 @@
                 </ul>
             </nav>
         </aside>
-
         <main class="main-content">
             <header class="topbar">
                 <div>
@@ -38,46 +37,12 @@
             </header>
             <div class="dashboard-content">
                 <section class="panel">
-                    <h2>Nouvelle ligne</h2>
-                    <form id="form-metre" class="form-grid">
-                        <label>Module
-                            <select name="lot">
-                                <option>1. Terrassement</option>
-                                <option>2. Fondations</option>
-                                <option>3. Béton armé</option>
-                                <option>4. Maçonnerie</option>
-                                <option>5. Planchers</option>
-                                <option>6. Charpente</option>
-                                <option>7. Toiture</option>
-                            </select>
-                        </label>
-                        <label>Ouvrage <input name="ouvrage" required></label>
-                        <label>Unité
-                            <select name="unite">
-                                <option>m³</option>
-                                <option>m²</option>
-                                <option>ml</option>
-                                <option>u</option>
-                            </select>
-                        </label>
-                        <label>Nombre <input name="nombre" type="number" min="1" value="1" required></label>
-                        <label>Longueur (m) <input name="longueur" type="number" min="0" step="any"></label>
-                        <label>Largeur (m) <input name="largeur" type="number" min="0" step="any"></label>
-                        <label>Hauteur (m) <input name="hauteur" type="number" min="0" step="any"></label>
-                        <label>Type
-                            <select name="signe">
-                                <option value="1">Ajouter</option>
-                                <option value="-1">Déduire (ouverture, vide)</option>
-                            </select>
-                        </label>
-                        <button class="primary-button">Ajouter au métré</button>
-                    </form>
-                    <p>m³ : L × l × H. m² : L × l (pour un mur, mettez la hauteur dans « Largeur »). ml : L. u : nombre
-                        seul.</p>
+                    <h2>Nouvel ouvrage</h2>
+                    <form id="form-ouvrage" class="form-grid"></form>
                 </section>
                 <section class="panel">
                     <h2>Métré détaillé</h2>
-                    <div id="detail" class="projects-container"></div>
+                    <div id="detail-ouvrages" class="projects-container"></div>
                 </section>
             </div>
         </main>
